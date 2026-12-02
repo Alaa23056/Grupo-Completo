@@ -64,3 +64,20 @@ footer {
     text-align: center;
     padding: 20px;
 }
+.lista-actividades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.actividad {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    width: 300px;
+}
+
+.actividad h3 {
+    color: #2563eb;
+}

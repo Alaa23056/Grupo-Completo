@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ActividadController;
 
-Route::get('/', function () {
-    return view('inicio');
-});
+Route::get('/', [ActividadController::class, 'index']);

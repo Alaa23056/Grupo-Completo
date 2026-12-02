@@ -1,58 +1,153 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Grupo Completo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Descripción
 
-## About Laravel
+Grupo Completo es una aplicación web que permite organizar actividades en grupo y encontrar personas interesadas en participar en ellas.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Los usuarios podrán publicar actividades, consultar las plazas disponibles e inscribirse hasta completar el grupo.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Objetivos
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Facilitar la organización de actividades grupales.
+- Permitir la inscripción de usuarios.
+- Controlar las plazas disponibles.
+- Evitar inscripciones duplicadas.
+- Facilitar la búsqueda de actividades.
 
-## Learning Laravel
+## Tecnologías utilizadas
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Laravel 13.
+- PHP 8.4.
+- MySQL 8.4.
+- HTML y CSS.
+- Blade.
+- Docker y Docker Compose.
+- Git y GitHub.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Instalación con Docker
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Clonar el repositorio:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone -b desarrollo-laravel https://github.com/Alaa23056/Grupo-Completo.git
+cd Grupo-Completo
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Crear el archivo de configuración:
 
-## Contributing
+```bash
+cp .env.example .env
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Iniciar los contenedores:
 
-## Code of Conduct
+```bash
+docker compose up -d --build
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Instalar las dependencias:
 
-## Security Vulnerabilities
+```bash
+docker compose exec -u www-data app composer install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Generar la clave de Laravel:
 
-## License
+```bash
+docker compose exec -u www-data app php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Crear las tablas y cargar los datos de prueba:
+
+```bash
+docker compose exec -u www-data app php artisan migrate --seed
+```
+
+### Acceso a los servicios
+
+| Servicio | Dirección |
+|---|---|
+| Aplicación web | http://localhost:8080 |
+| phpMyAdmin | http://localhost:8081 |
+| MySQL | localhost:3307 |
+
+## Instalación local con Laragon
+
+1. Iniciar Apache y MySQL.
+2. Crear una base de datos llamada `grupo_completo`.
+3. Instalar las dependencias con `composer install`.
+4. Copiar `.env.example` a `.env`.
+5. Configurar la conexión a MySQL:
+
+```env
+APP_URL=http://localhost:8000
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=grupo_completo
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+6. Ejecutar:
+
+```bash
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
+
+Acceder a http://localhost:8000.
+
+## Base de datos
+
+La aplicación dispone de tres tablas principales:
+
+- **users:** almacena los datos de los usuarios.
+- **actividades:** almacena las actividades publicadas.
+- **inscripciones:** relaciona los usuarios con las actividades.
+
+## Estructura del proyecto
+
+- `app/Models/`: modelos y relaciones.
+- `app/Http/Controllers/`: controladores.
+- `database/migrations/`: estructura de la base de datos.
+- `database/seeders/`: datos de prueba.
+- `resources/views/`: vistas de la aplicación.
+- `public/css/`: estilos.
+- `routes/`: rutas.
+- `docker/`: configuración de Docker.
+- `docs/`: documentación y diagramas.
+
+## Estado del desarrollo
+
+### Funcionalidades implementadas
+
+- Conexión con la base de datos.
+- Creación de tablas y relaciones.
+- Página principal.
+- Listado dinámico de actividades.
+- Cálculo de plazas disponibles.
+- Datos de prueba.
+
+### Funcionalidades pendientes
+
+- Registro e inicio de sesión.
+- Publicación de actividades.
+- Inscripción y cancelación de actividades.
+- Gestión del perfil de usuario.
+- Validación del límite de participantes.
+
+## Documentación
+
+La propuesta y los diagramas del proyecto se encuentran en la carpeta `docs/`.
+
+## Autora
+
+Alaa Abouzerrar El Byazi
+
+2º Desarrollo de Aplicaciones Web
+
+CPIFP Los Enlaces
+
+Curso 2026/2027

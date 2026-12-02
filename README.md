@@ -29,7 +29,7 @@ Los usuarios podrán publicar actividades, consultar las plazas disponibles e in
 Clonar el repositorio:
 
 ```bash
-git clone -b desarrollo-laravel https://github.com/Alaa23056/Grupo-Completo.git
+git clone https://github.com/Alaa23056/Grupo-Completo.git
 cd Grupo-Completo
 ```
 

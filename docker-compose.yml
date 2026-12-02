@@ -1,24 +1,32 @@
 services:
   app:
-    build: ./docker/php
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
     ports:
       - "8080:80"
     volumes:
       - .:/var/www/html
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   db:
     image: mysql:8.4
     ports:
       - "3307:3306"
     environment:
-      MYSQL_DATABASE: proyecto
-      MYSQL_USER: proyecto
-      MYSQL_PASSWORD: proyecto
+      MYSQL_DATABASE: ${DB_DATABASE:-proyecto}
+      MYSQL_USER: ${DB_USERNAME:-proyecto}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-proyecto}
       MYSQL_ROOT_PASSWORD: root
     volumes:
       - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   phpmyadmin:
     image: phpmyadmin:5
